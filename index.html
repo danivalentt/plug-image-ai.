@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLUG IMAGE GENERATOR</title>
+    <link rel="stylesheet" href="index.css">
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@1.0.0",
+    "jszip": "https://esm.sh/jszip@3.10.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <main class="container">
+        <h1>PLUG IMAGE GENERATOR</h1>
+        <div id="controls">
+            <div class="input-group">
+                <input id="brand_name" placeholder="Brand name (ex.: NEOVIS)" />
+                <textarea id="visual_identity" rows="3" placeholder="Visual identity (descriptors)"></textarea>
+                <input id="color_palette" placeholder="Color palette (ex.: #0B0E14, #34B6FF, #EAF6FF)" />
+                <input id="art_style" placeholder="Art style (ex.: 3D render, cinematic photography)" />
+                <input id="size" placeholder="Size (ex.: 1024x1024)" />
+                <input id="variations" type="number" value="1" min="1" max="4" placeholder="Number of variations per theme" />
+            </div>
+            <div class="input-group">
+                 <textarea id="themes" rows="8" placeholder="Themes (one per line)"></textarea>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="runBtn">Generate Sequence</button>
+            <button id="zipBtn" disabled>Download ZIP</button>
+        </div>
+        <div id="status">Enter brand details and themes to begin.</div>
+
+        <h2>Generated Prompt Structure (JSON)</h2>
+        <pre id="prompt-json">{}</pre>
+
+        <h2>Generated Images</h2>
+        <div id="image-gallery"></div>
+    </main>
+    <script type="module" src="index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
